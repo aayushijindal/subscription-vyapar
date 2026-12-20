@@ -1,4 +1,4 @@
-import { Logo } from '@/brand/Logo';
+import { BrandCredit, Logo } from '@/brand/Logo';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, Phone, MapPin } from 'lucide-react';
@@ -11,9 +11,10 @@ export const Footer: React.FC = () => {
       <div className="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16">
         {/* Brand */}
         <div className="space-y-6">
-          <Link to="/" className="flex items-center gap-2 text-white">
-            <Logo credit />
-          </Link>
+          <div className="flex flex-col items-start gap-1 text-[11px] font-medium leading-4 text-text-secondary">
+            <Link to="/" className="flex"><Logo /></Link>
+            <BrandCredit />
+          </div>
           <p className="text-sm text-text-muted leading-relaxed max-w-xs">
             A comprehensive, modern ERP system designed to streamline your accounting, inventory, and operations.
           </p>

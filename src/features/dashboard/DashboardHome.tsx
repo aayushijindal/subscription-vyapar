@@ -1,3 +1,4 @@
+import { BrandCredit } from '@/brand/Logo';
 import brand from '@/brand/config.json';
 import React from 'react';
 import { useProfile } from '@/hooks/useAuthQueries';
@@ -31,7 +32,7 @@ export const DashboardHome: React.FC = () => {
       <div>
         <p className="text-[10px] font-bold text-text-secondary tracking-wider uppercase mb-1">{brand.name} workspace</p>
         <h1 className="text-3xl font-bold text-text-primary">Welcome, {user?.first_name || user?.username}</h1>
-        <p className="text-sm text-text-secondary mt-1">{brand.credit}</p>
+        <p className="text-sm text-text-secondary mt-1"><BrandCredit /></p>
       </div>
 
       <div className="space-y-6">
