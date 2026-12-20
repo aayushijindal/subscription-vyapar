@@ -1,3 +1,4 @@
+import brand from '@/brand/config.json';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
@@ -55,7 +56,7 @@ export const Login: React.FC = () => {
         </div>
         <Button type="submit" isLoading={login.isPending} className="w-full justify-center py-3">Log In</Button>
       </form>
-      <p className="text-center text-sm text-text-secondary">New to First Computer ERP? <Link to="/register" className="font-semibold text-primary">Register Company</Link></p>
+      <p className="text-center text-sm text-text-secondary">New to {brand.name}? <Link to="/register" className="font-semibold text-primary">Register Company</Link></p>
     </div>
   );
 };

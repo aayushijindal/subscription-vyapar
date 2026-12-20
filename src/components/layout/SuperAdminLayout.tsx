@@ -1,6 +1,7 @@
+import { Logo } from '@/brand/Logo';
 import React from 'react';
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, Building2, MessageSquare, Users, LogOut, ArrowLeft, Shield } from 'lucide-react';
+import { LayoutDashboard, Building2, MessageSquare, Users, LogOut, ArrowLeft } from 'lucide-react';
 import { useAuth } from '@/context/authHelpers';
 
 export const SuperAdminLayout: React.FC = () => {
@@ -28,9 +29,7 @@ export const SuperAdminLayout: React.FC = () => {
         
         <div className="p-8">
           <Link to="/super-admin" className="flex items-center gap-3 group">
-            <div className="p-2.5 bg-primary/10 rounded-xl transition-colors">
-              <Shield className="w-6 h-6 text-primary" />
-            </div>
+            <Logo icon className="h-10" />
             <div>
               <h1 className="text-[17px] font-bold text-text-primary tracking-tight">Super Admin</h1>
               <p className="text-[10px] uppercase tracking-widest text-text-muted font-semibold mt-0.5">Control Center</p>

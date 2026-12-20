@@ -1,3 +1,4 @@
+import brand from '@/brand/config.json';
 import React, { useState } from 'react';
 import { Mail, Phone, MapPin, Send, Loader2, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
@@ -55,7 +56,7 @@ export const Contact: React.FC = () => {
             Let's get in <span className="text-primary">touch.</span>
           </h1>
           <p className="text-lg text-text-secondary mb-10 max-w-lg">
-            Have questions about First Computer ERP? Our team is here to help you set up your workspace and scale your operations.
+            Have questions about {brand.name}? Our team is here to help you set up your workspace and scale your operations.
           </p>
 
           <div className="space-y-8">

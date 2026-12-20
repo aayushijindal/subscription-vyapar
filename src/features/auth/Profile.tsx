@@ -1,3 +1,4 @@
+import brand from '@/brand/config.json';
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useProfile, useUpdateProfile, useChangePassword } from '@/hooks/useAuthQueries';
@@ -147,7 +148,7 @@ export const ProfilePage: React.FC = () => {
         <div>
           <p className="text-[10px] font-bold text-text-secondary tracking-wider uppercase mb-1">Live Company Workspace</p>
           <h1 className="text-3xl font-bold text-text-primary">Welcome, {user?.first_name || user?.username}</h1>
-          <p className="text-sm text-text-secondary mt-1">This information is loaded directly from your First Computer ERP account.</p>
+          <p className="text-sm text-text-secondary mt-1">This information is loaded directly from your {brand.name} account.</p>
         </div>
       </div>
 

@@ -1,3 +1,4 @@
+import brand from '@/brand/config.json';
 import { ShieldCheck, BarChart3, Boxes, ReceiptIndianRupee, Lock, Zap, FileCheck2 } from 'lucide-react';
 
 const features = [
@@ -24,7 +25,7 @@ export const Features: React.FC = () => {
             Everything you need to <span className="text-primary">run your business.</span>
           </h1>
           <p className="text-lg text-text-secondary">
-            First Computer ERP is packed with features designed specifically for modern trading and manufacturing operations.
+            {brand.name} is packed with features designed specifically for modern trading and manufacturing operations.
           </p>
         </div>
 

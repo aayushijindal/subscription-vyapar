@@ -1,0 +1,19 @@
+import brand from './config.json';
+
+type LogoProps = {
+  background?: 'light' | 'dark';
+  icon?: boolean;
+  credit?: boolean;
+  className?: string;
+};
+
+export function Logo({ background = 'dark', icon, credit, className = 'h-9' }: LogoProps) {
+  const asset = icon ? 'icon' : 'on-' + background;
+  return (
+    <span className="inline-flex flex-col items-start gap-1">
+      <img src={brand.assets + '/' + asset + '.svg'} alt={brand.name}
+        width={icon ? 64 : 244} height={64} className={'w-auto ' + className} />
+      {credit && <span className="text-[11px] font-medium leading-4 text-text-secondary">{brand.credit}</span>}
+    </span>
+  );
+}

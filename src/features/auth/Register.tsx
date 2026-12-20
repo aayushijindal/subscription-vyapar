@@ -1,3 +1,4 @@
+import brand from '@/brand/config.json';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
@@ -33,7 +34,7 @@ export const Register: React.FC = () => {
     };
 
     registration.mutate(payload, {
-      onSuccess: () => showToast('success', 'Company registered', 'Your First Computer ERP workspace is ready.'),
+      onSuccess: () => showToast('success', 'Company registered', 'Your ' + brand.name + ' workspace is ready.'),
       onError: (error: any) => showToast('error', 'Registration failed', error?.response?.data?.message || 'Please review your information and try again.')
     });
   };

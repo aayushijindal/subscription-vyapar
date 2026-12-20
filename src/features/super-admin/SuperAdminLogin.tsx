@@ -1,7 +1,9 @@
+import brand from '@/brand/config.json';
+import { Logo } from '@/brand/Logo';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/authHelpers';
-import { Shield, Loader2, Eye, EyeOff } from 'lucide-react';
+import { Loader2, Eye, EyeOff } from 'lucide-react';
 import { superAdminApi } from '@/services/api/superAdmin';
 
 export const SuperAdminLogin: React.FC = () => {
@@ -42,11 +44,9 @@ export const SuperAdminLogin: React.FC = () => {
       <div className="w-full max-w-[440px] bg-surface rounded-[24px] shadow-[0_8px_30px_rgba(40,45,70,0.06)] border border-border overflow-hidden">
         <div className="p-10">
           <div className="flex flex-col items-center text-center mb-8">
-            <div className="w-16 h-16 rounded-[16px] bg-primary/10 flex items-center justify-center mb-4">
-              <Shield className="w-8 h-8 text-primary" />
-            </div>
+            <Logo className="mb-5 h-10" />
             <h1 className="text-[24px] font-bold text-text-primary tracking-tight">Super Admin Login</h1>
-            <p className="text-[14px] text-text-secondary mt-2">Access the central control panel for First Computer ERP</p>
+            <p className="text-[14px] text-text-secondary mt-2">Access the central control panel for {brand.name}</p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-5">

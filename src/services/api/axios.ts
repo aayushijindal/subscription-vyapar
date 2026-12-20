@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const BASE_URL = (import.meta.env.VITE_API_URL || 'https://first-computer.onrender.com/api/').replace(/\/?$/, '/');
+const BASE_URL = (import.meta.env.VITE_API_URL || 'https://first-computer-187-126-116-36.sslip.io/api/').replace(/\/?$/, '/');
 export const apiClient = axios.create({ baseURL: BASE_URL, headers: { 'Content-Type': 'application/json' } });
 
 apiClient.interceptors.request.use((config) => {

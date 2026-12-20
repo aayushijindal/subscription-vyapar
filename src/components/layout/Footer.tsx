@@ -1,6 +1,7 @@
+import { Logo } from '@/brand/Logo';
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ShieldCheck, Mail, Phone, MapPin } from 'lucide-react';
+import { Mail, Phone, MapPin } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
@@ -11,10 +12,7 @@ export const Footer: React.FC = () => {
         {/* Brand */}
         <div className="space-y-6">
           <Link to="/" className="flex items-center gap-2 text-white">
-            <div className="bg-primary text-white p-2 rounded-xl">
-              <ShieldCheck className="h-6 w-6" />
-            </div>
-            <span className="text-xl font-bold tracking-tight">First Computer ERP</span>
+            <Logo credit />
           </Link>
           <p className="text-sm text-text-muted leading-relaxed max-w-xs">
             A comprehensive, modern ERP system designed to streamline your accounting, inventory, and operations.
@@ -56,7 +54,7 @@ export const Footer: React.FC = () => {
       </div>
 
       <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-text-secondary">
-        <span>&copy; {currentYear} First Computer ERP Inc. All rights reserved.</span>
+        <span>&copy; {currentYear} First Computer All rights reserved.</span>
         <div className="flex gap-4">
           <span className="flex items-center gap-1">Designed with <span className="text-red-500">♥</span> in India</span>
         </div>

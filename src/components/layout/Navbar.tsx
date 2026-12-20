@@ -1,6 +1,7 @@
+import { Logo } from '@/brand/Logo';
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Menu, X, ArrowRight, ShieldCheck, LayoutDashboard } from 'lucide-react';
+import { Menu, X, ArrowRight, LayoutDashboard } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { useAuth } from '@/context/authHelpers';
 
@@ -38,10 +39,7 @@ export const Navbar: React.FC = () => {
       <div className="max-w-7xl mx-auto px-6 h-18 flex items-center justify-between">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2">
-          <div className="bg-primary text-white p-2 rounded-xl">
-            <ShieldCheck className="h-6 w-6" />
-          </div>
-          <span className="text-xl font-bold tracking-tight text-text-primary">First Computer ERP</span>
+          <Logo />
         </Link>
 
         {/* Desktop nav */}
