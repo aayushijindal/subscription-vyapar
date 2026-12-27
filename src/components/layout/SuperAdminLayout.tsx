@@ -3,6 +3,7 @@ import React from 'react';
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
 import { LayoutDashboard, Building2, MessageSquare, Users, LogOut, ArrowLeft } from 'lucide-react';
 import { useAuth } from '@/context/authHelpers';
+import { ThemeToggle } from '@/components/ui/ThemeToggle';
 
 export const SuperAdminLayout: React.FC = () => {
   const location = useLocation();
@@ -102,6 +103,7 @@ export const SuperAdminLayout: React.FC = () => {
             {navItems.find(item => item.path === location.pathname)?.name || 'Dashboard'}
           </h2>
           <div className="ml-auto flex items-center gap-4">
+            <ThemeToggle />
             <div className="text-success text-[13px] font-medium flex items-center gap-2 bg-success/10 px-3 py-1.5 rounded-full">
               <span className="text-[10px] leading-none">-?</span>
               System Online

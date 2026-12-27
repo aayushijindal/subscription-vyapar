@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '@/context/authHelpers';
 import { useLogout } from '@/hooks/useAuthQueries';
 import { useIsFetching, useIsMutating } from '@tanstack/react-query';
+import { ThemeToggle } from '@/components/ui/ThemeToggle';
 
 export const Topbar: React.FC<{ onMenuClick: () => void }> = ({ onMenuClick }) => {
   const [menu, setMenu] = useState(false); 
@@ -18,7 +19,7 @@ export const Topbar: React.FC<{ onMenuClick: () => void }> = ({ onMenuClick }) =
   const initials = label.split(/\s+/).filter(Boolean).map(part => part[0]).join('').slice(0, 2).toUpperCase() || 'U';
 
   return (
-    <header className="sticky top-0 z-20 flex h-[68px] items-center justify-between bg-[#1B242D]/95 px-5 backdrop-blur md:px-8 shadow-sm">
+    <header className="sticky top-0 z-20 flex h-[68px] items-center justify-between bg-surface/95 px-5 backdrop-blur md:px-8 shadow-sm">
       <div className="flex items-center gap-4">
         <button onClick={onMenuClick} className="rounded-lg p-2 text-text-secondary hover:text-text-primary hover:bg-surface-soft lg:hidden transition-colors">
           <Menu className="h-5 w-5" />
@@ -26,6 +27,7 @@ export const Topbar: React.FC<{ onMenuClick: () => void }> = ({ onMenuClick }) =
       </div>
       
       <div className="flex items-center gap-3 md:gap-5">
+        <ThemeToggle />
         {isApiLoading && (
           <div className="flex items-center text-primary bg-primary/10 px-3 py-1.5 rounded-full transition-all duration-300">
             <Loader2 className="w-4 h-4 animate-spin" />

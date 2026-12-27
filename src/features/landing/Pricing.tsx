@@ -42,14 +42,14 @@ export const Pricing: React.FC = () => {
             <div className="absolute top-0 right-0 p-8">
               <span className="inline-flex items-center rounded-full bg-primary px-3 py-1 text-xs font-bold text-white">Most Popular</span>
             </div>
-            <h3 className="text-xl font-bold text-white">Premium</h3>
+            <h3 className="text-xl font-bold text-text-primary">Premium</h3>
             <p className="text-sm text-text-muted mt-2">For growing manufacturing & wholesale.</p>
             <div className="my-6">
-              <span className="text-4xl font-bold text-white">Custom</span>
+              <span className="text-4xl font-bold text-text-primary">Custom</span>
             </div>
             <ul className="space-y-4 mb-8">
               {['Unlimited Users', 'Advanced Inventory (GRN, Multi-size)', 'Finish Goods Conversion', 'E-Way Bill & E-Invoice', 'Priority Phone Support'].map((f, i) => (
-                <li key={i} className="flex items-center gap-3 text-sm text-white">
+                <li key={i} className="flex items-center gap-3 text-sm text-text-primary">
                   <div className="h-5 w-5 rounded-full bg-primary flex items-center justify-center">
                     <Check className="h-3 w-3 text-white" />
                   </div>

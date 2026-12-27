@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { Menu, X, ArrowRight, LayoutDashboard } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { useAuth } from '@/context/authHelpers';
+import { ThemeToggle } from '@/components/ui/ThemeToggle';
 
 export const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -56,6 +57,7 @@ export const Navbar: React.FC = () => {
         </nav>
 
         <div className="hidden md:flex items-center gap-4">
+          <ThemeToggle />
           {isAuthenticated ? (
             <Link to="/dashboard">
               <Button className="gap-2">
@@ -77,12 +79,12 @@ export const Navbar: React.FC = () => {
         </div>
 
         {/* Mobile menu trigger */}
-        <button 
+        <div className="flex items-center gap-2 md:hidden"><ThemeToggle /><button 
           onClick={() => setIsOpen(!isOpen)}
           className="md:hidden p-2 text-text-secondary hover:text-text-primary rounded-lg hover:bg-input transition-colors cursor-pointer"
         >
           {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-        </button>
+        </button></div>
       </div>
 
       {/* Mobile nav drawer */}

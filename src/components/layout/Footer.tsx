@@ -22,13 +22,13 @@ export const Footer: React.FC = () => {
 
         {/* Quick Links */}
         <div>
-          <h4 className="text-white font-semibold text-sm mb-6 uppercase tracking-wider">Quick Links</h4>
+          <h4 className="text-text-primary font-semibold text-sm mb-6 uppercase tracking-wider">Quick Links</h4>
           <ul className="space-y-3.5 text-sm">
-            <li><Link to="/features" className="hover:text-white transition-colors">Features</Link></li>
-            <li><Link to="/pricing" className="hover:text-white transition-colors">Pricing</Link></li>
-            <li><Link to="/contact" className="hover:text-white transition-colors">Contact Us</Link></li>
-            <li><Link to="/login" className="hover:text-white transition-colors">Log In</Link></li>
-            <li><Link to="/register" className="hover:text-white transition-colors">Create Account</Link></li>
+            <li><Link to="/features" className="hover:text-text-primary transition-colors">Features</Link></li>
+            <li><Link to="/pricing" className="hover:text-text-primary transition-colors">Pricing</Link></li>
+            <li><Link to="/contact" className="hover:text-text-primary transition-colors">Contact Us</Link></li>
+            <li><Link to="/login" className="hover:text-text-primary transition-colors">Log In</Link></li>
+            <li><Link to="/register" className="hover:text-text-primary transition-colors">Create Account</Link></li>
           </ul>
         </div>
 
@@ -36,15 +36,15 @@ export const Footer: React.FC = () => {
 
         {/* Contact Info */}
         <div className="space-y-4">
-          <h4 className="text-white font-semibold text-sm mb-6 uppercase tracking-wider">Contact Us</h4>
+          <h4 className="text-text-primary font-semibold text-sm mb-6 uppercase tracking-wider">Contact Us</h4>
           <ul className="space-y-4 text-sm">
             <li className="flex items-start gap-3">
               <Mail className="h-4.5 w-4.5 text-primary mt-0.5" />
-              <span className="hover:text-white transition-colors cursor-pointer">sanjay_zindal@rediffmail.com</span>
+              <span className="hover:text-text-primary transition-colors cursor-pointer">sanjay_zindal@rediffmail.com</span>
             </li>
             <li className="flex items-start gap-3">
               <Phone className="h-4.5 w-4.5 text-primary mt-0.5" />
-              <span className="hover:text-white transition-colors cursor-pointer">+91 94260 64310</span>
+              <span className="hover:text-text-primary transition-colors cursor-pointer">+91 94260 64310</span>
             </li>
             <li className="flex items-start gap-3">
               <MapPin className="h-4.5 w-4.5 text-primary mt-0.5" />

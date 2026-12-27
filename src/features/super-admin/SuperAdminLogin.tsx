@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/authHelpers';
 import { Loader2, Eye, EyeOff } from 'lucide-react';
 import { superAdminApi } from '@/services/api/superAdmin';
+import { ThemeToggle } from '@/components/ui/ThemeToggle';
 
 export const SuperAdminLogin: React.FC = () => {
   const [username, setUsername] = useState('');
@@ -41,6 +42,7 @@ export const SuperAdminLogin: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4">
+      <div className="absolute right-6 top-6"><ThemeToggle /></div>
       <div className="w-full max-w-[440px] bg-surface rounded-[24px] shadow-[0_8px_30px_rgba(40,45,70,0.06)] border border-border overflow-hidden">
         <div className="p-10">
           <div className="flex flex-col items-center text-center mb-8">
