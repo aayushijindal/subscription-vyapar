@@ -10,6 +10,7 @@ export const CompaniesPage = () => {
       apiService={masterApi.companies}
       searchKey="name"
       columns={[
+        { key: 'id', header: 'Company ID', sortable: true },
         { key: 'name', header: 'Company Name', sortable: true },
         { key: 'gstin_no', header: 'GSTIN' },
         { key: 'city', header: 'City' },

@@ -1,4 +1,7 @@
 import { apiClient } from "./axios";
+import type { AxiosResponse } from 'axios';
+
+type ItemPage = any[] | { results: any[]; next?: string | null };
 
 // Helper for standard REST operations
 const createCrudEndpoints = <T = any, CreateDTO = any, UpdateDTO = any>(resource: string) => ({
@@ -42,6 +45,27 @@ export const masterApi = {
   itemGroups: createCrudEndpoints('item-groups'),
   items: {
     ...createCrudEndpoints('items'),
+    // The item endpoint is paginated; invoice entry needs all available pages.
+    listAll: async () => {
+      const base = new URL(apiClient.defaults.baseURL || '/', window.location.origin);
+      const expected = new URL('master/items/', base.href.endsWith('/') ? base : `${base.href}/`);
+      const seen = new Set<string>();
+      const items: any[] = [];
+      let next: URL | null = expected;
+      while (next) {
+        if (next.origin !== expected.origin || next.pathname !== expected.pathname || seen.has(next.href) || seen.size >= 100) {
+          throw new Error('Unable to load all item pages.');
+        }
+        seen.add(next.href);
+        const response: AxiosResponse<ItemPage> = await apiClient.get('/master/items/', { params: Object.fromEntries(next.searchParams) });
+        const page: ItemPage = response.data;
+        if (Array.isArray(page)) { items.push(...page); break; }
+        if (!Array.isArray(page.results)) throw new Error('Invalid item list response.');
+        items.push(...page.results);
+        next = page.next ? new URL(page.next, expected) : null;
+      }
+      return items;
+    },
     // Special Filter
     getByCategory: async (category: 'RAW' | 'FINISH') => {
       const response = await apiClient.get(`/master/items/?category=${category}`);

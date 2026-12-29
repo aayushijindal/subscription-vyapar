@@ -11,7 +11,9 @@ import { useLogin } from '@/hooks/useAuthQueries';
 
 const schema = zod.object({ 
   username: zod.string().min(1, 'Username is required'), 
-  password: zod.string().min(1, 'Password is required') 
+  password: zod.string().min(1, 'Password is required'),
+  company_id: zod.string().refine(v => !v || /^[1-9]\d*$/.test(v), 'Enter a valid company ID'),
+  financial_year_id: zod.string().refine(v => !v || /^[1-9]\d*$/.test(v), 'Enter a valid financial year ID')
 });
 type Inputs = zod.infer<typeof schema>;
 
@@ -20,9 +22,16 @@ export const Login: React.FC = () => {
   const login = useLogin();
   const { register, handleSubmit, formState: { errors } } = useForm<Inputs>({ resolver: zodResolver(schema) });
   
-  const onSubmit = (data: Inputs) => login.mutate(data, { 
+  const onSubmit = (data: Inputs) => login.mutate({ username: data.username, password: data.password, ...(data.company_id ? { company_id: Number(data.company_id) } : {}), ...(data.financial_year_id ? { financial_year_id: Number(data.financial_year_id) } : {}) }, {
     onSuccess: () => showToast('success', 'Welcome back', 'Your company workspace is ready.'), 
-    onError: (error: any) => showToast('error', 'Unable to log in', error?.response?.data?.message || 'Please check your username and password.') 
+    onError: (error: any) => {
+      const response = error?.response?.data;
+      const companyError = response?.details?.company_id;
+      const yearError = response?.details?.financial_year_id;
+      const fieldError = companyError || yearError;
+      const detail = Array.isArray(fieldError) ? fieldError.join(' ') : fieldError;
+      showToast('error', 'Unable to log in', typeof detail === 'string' ? detail : (typeof response?.error === 'string' && response.error !== 'Validation Error' ? response.error : response?.message || 'Please check your credentials and selected company.'));
+    }
   });
   
   return (
@@ -54,6 +63,11 @@ export const Login: React.FC = () => {
           </div>
           {errors.password && <p className="text-xs text-red-500">{errors.password.message}</p>}
         </div>
+        <details className="text-sm text-text-secondary"><summary className="cursor-pointer font-medium">Select a company or financial year (optional)</summary><div className="mt-3 space-y-3">
+          <label className="block space-y-1"><span>Company ID</span><input type="text" inputMode="numeric" {...register('company_id')} className="w-full rounded-xl border border-border bg-input px-4 py-2 text-text-primary" />{errors.company_id && <span className="text-xs text-red-500">{errors.company_id.message}</span>}</label>
+          <label className="block space-y-1"><span>Financial year ID</span><input type="text" inputMode="numeric" {...register('financial_year_id')} className="w-full rounded-xl border border-border bg-input px-4 py-2 text-text-primary" />{errors.financial_year_id && <span className="text-xs text-red-500">{errors.financial_year_id.message}</span>}</label>
+          <p className="text-xs">Leave blank to use your assigned company and financial year. The server checks access to your selection.</p>
+        </div></details>
         <Button type="submit" isLoading={login.isPending} className="w-full justify-center py-3">Log In</Button>
       </form>
       <p className="text-center text-sm text-text-secondary">New to {brand.name}? <Link to="/register" className="font-semibold text-primary">Register Company</Link></p>

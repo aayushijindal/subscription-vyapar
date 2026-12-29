@@ -20,6 +20,9 @@ export const SuperAdminLayout: React.FC = () => {
     { name: 'Companies', path: '/super-admin/companies', icon: Building2 },
     { name: 'Users Directory', path: '/super-admin/users', icon: Users },
     { name: 'Inquiries', path: '/super-admin/inquiries', icon: MessageSquare },
+    { name: 'WhatsApp Companies', path: '/super-admin/whatsapp', icon: MessageSquare },
+    { name: 'WhatsApp Messages', path: '/super-admin/whatsapp/messages', icon: MessageSquare },
+    { name: 'Connect WhatsApp', path: '/super-admin/whatsapp-connect', icon: MessageSquare },
   ];
 
   return (
@@ -38,7 +41,7 @@ export const SuperAdminLayout: React.FC = () => {
           </Link>
         </div>
 
-        <nav className="flex-1 px-4 space-y-2 mt-2">
+        <nav className="min-h-0 flex-1 overflow-y-auto px-4 space-y-2 mt-2">
           {navItems.map((item) => {
             const isActive = location.pathname === item.path;
             const Icon = item.icon;

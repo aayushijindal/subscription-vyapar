@@ -2,13 +2,20 @@ import { useEffect, useState, useCallback } from "react";
 import type { ReactNode } from "react";
 import type { User, Tenant, AuthData } from "@/services/api/types";
 import { AuthContext } from "@/context/authHelpers";
+import { useQueryClient } from '@tanstack/react-query';
+import { apiClient } from '@/services/api/axios';
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
+  const queryClient = useQueryClient();
   const [user, setUser] = useState<User | null>(null);
   const [tenant, setTenant] = useState<Tenant | null>(null);
   const [accessToken, setAccessToken] = useState<string | null>(localStorage.getItem("access_token"));
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
   const login = useCallback((authData: AuthData) => {
+    queryClient.clear();
+    delete apiClient.defaults.headers.common.Authorization;
+    localStorage.removeItem('active_company_id');
+    localStorage.removeItem('active_fy_id');
     localStorage.setItem("access_token", authData.access);
     localStorage.setItem("refresh_token", authData.refresh);
     if (authData.user) {
@@ -23,16 +30,20 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     setAccessToken(authData.access);
     setUser(authData.user);
     setTenant(authData.tenant || null);
-  }, []);
+  }, [queryClient]);
 
   const logout = useCallback(() => {
+    queryClient.clear();
+    delete apiClient.defaults.headers.common.Authorization;
     localStorage.removeItem("access_token");
     localStorage.removeItem("refresh_token");
     localStorage.removeItem("auth_user");
+    localStorage.removeItem('active_company_id');
+    localStorage.removeItem('active_fy_id');
     setAccessToken(null);
     setUser(null);
     setTenant(null);
-  }, []);
+  }, [queryClient]);
 
   const refreshUser = useCallback(async () => {
     const token = localStorage.getItem("access_token");

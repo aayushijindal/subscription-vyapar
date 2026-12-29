@@ -15,6 +15,9 @@ const Login = lazy(() => import('@/features/auth/Login').then(m => ({ default: m
 const Register = lazy(() => import('@/features/auth/Register').then(m => ({ default: m.Register })));
 const ForgotPassword = lazy(() => import('@/features/auth/ForgotPassword').then(m => ({ default: m.ForgotPassword })));
 const ProfilePage = lazy(() => import('@/features/auth/Profile').then(m => ({ default: m.ProfilePage })));
+const WhatsAppSettingsPage = lazy(() => import('@/features/whatsapp/WhatsApp').then(m => ({ default: m.WhatsAppSettingsPage })));
+const WhatsAppMessagesPage = lazy(() => import('@/features/whatsapp/WhatsApp').then(m => ({ default: m.WhatsAppMessagesPage })));
+const PlatformConnectPage = lazy(() => import('@/features/whatsapp/PlatformConnect').then(m => ({ default: m.PlatformConnectPage })));
 
 const DashboardHome = lazy(() => import('@/features/dashboard/DashboardHome').then(m => ({ default: m.DashboardHome })));
 
@@ -99,6 +102,9 @@ export const AppRoutes: React.FC = () => {
             <Route path="/super-admin" element={<SuperAdminLayout />}>
               <Route index element={<SuperAdminDashboard />} />
               <Route path="companies" element={<SuperAdminCompanies />} />
+              <Route path="whatsapp-connect" element={<PlatformConnectPage />} />
+              <Route path="whatsapp" element={<WhatsAppSettingsPage />} />
+              <Route path="whatsapp/messages" element={<WhatsAppMessagesPage />} />
               <Route path="users" element={<SuperAdminUsers />} />
               <Route path="inquiries" element={<SuperAdminInquiries />} />
             </Route>
@@ -108,6 +114,8 @@ export const AppRoutes: React.FC = () => {
             <Route path="/dashboard" element={<DashboardLayout />}>
               <Route index element={<DashboardHome />} />
               <Route path="profile" element={<ProfilePage />} />
+              <Route path="whatsapp" element={<WhatsAppSettingsPage />} />
+              <Route path="whatsapp/messages" element={<WhatsAppMessagesPage />} />
               
               {/* Master */}
               <Route path="accounts" element={<AccountsPage />} />

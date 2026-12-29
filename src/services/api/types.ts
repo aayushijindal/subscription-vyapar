@@ -13,6 +13,7 @@ export interface User {
   phone_number?: string;
   role: string | number;
   role_name?: string;
+  is_superadmin?: boolean;
   company: number | null;
   company_name?: string;
   financial_year: number | null;

@@ -5,6 +5,7 @@ import { salesApi } from '../../services/api/sales';
 import { masterApi } from '../../services/api/master';
 import { Table } from '../../components/ui/Table';
 import { BookingModal } from './BookingModal';
+import { whatsappError } from '@/services/api/whatsapp';
 
 export const SalesPage: React.FC = () => {
   const [isFormOpen, setIsFormOpen] = useState(false);
@@ -58,8 +59,8 @@ export const SalesPage: React.FC = () => {
     try {
       const res = await salesApi.sales.list();
       setSales(Array.isArray(res) ? res : (res as any).results || []);
-    } catch (err) {
-      console.error(err);
+    } catch {
+      toast.error('Unable to load sales invoices. Please try again.');
     } finally {
       setIsTableLoading(false);
     }
@@ -79,7 +80,7 @@ export const SalesPage: React.FC = () => {
       setIsMasterLoading(true);
       Promise.all([
         masterApi.accounts.list(),
-        masterApi.items.list(),
+        masterApi.items.listAll(),
         masterApi.transports.list()
       ])
       .then(([accRes, itemsRes, transRes]) => {
@@ -87,7 +88,7 @@ export const SalesPage: React.FC = () => {
         setItemsList(Array.isArray(itemsRes) ? itemsRes : (itemsRes as any)?.results || []);
         setTransports(Array.isArray(transRes) ? transRes : (transRes as any)?.results || []);
       })
-      .catch(console.error)
+      .catch(() => toast.error('Unable to load invoice reference data. Please try again.'))
       .finally(() => setIsMasterLoading(false));
     };
     fetchMaster();
@@ -170,6 +171,10 @@ export const SalesPage: React.FC = () => {
       toast.error('Please fill in Invoice No, Date, and Buyer.');
       return;
     }
+    if (!items.length || items.some(item => !item.item_id || !Number.isFinite(Number(item.quantity)) || Number(item.quantity) <= 0 || !Number.isFinite(Number(item.rate)) || Number(item.rate) <= 0)) {
+      toast.error('Add an item with a positive quantity and rate on every line.');
+      return;
+    }
     try {
       setIsSubmitting(true);
       const payload = {
@@ -183,8 +188,8 @@ export const SalesPage: React.FC = () => {
         desp_from: despFrom,
         desp_to: despTo,
         pincode: pincode,
-        buyer: buyerId || 1,
-        consignee: consigneeId,
+        buyer: buyerId,
+        consignee: consigneeId || null,
         book_name: bookName,
         eway_bill_no: ewayBillNo,
         bill_date: billDate || null,
@@ -216,14 +221,13 @@ export const SalesPage: React.FC = () => {
         toast.success('Sales updated successfully!'); 
       } else {
         await salesApi.sales.create(payload);
-        toast.success('Sales created successfully!'); 
+        toast.success('Invoice created successfully.');
       }
       
       setIsFormOpen(false);
       setEditingId(null);
     } catch (err) {
-      toast.error('Error saving sales entry. Please check mandatory fields.');
-      console.error(err);
+      toast.error(whatsappError(err));
     } finally {
       setIsSubmitting(false);
     }
@@ -503,6 +507,7 @@ export const SalesPage: React.FC = () => {
               <option value="">{isMasterLoading ? 'Loading...' : '-- SELECT BUYER --'}</option>
               {accounts.map(a => <option key={a.id} value={a.id}>{a.name || a.account_name}</option>)}
             </select>
+            {buyerId !== '' && <p className="mt-1 text-xs text-text-secondary">Primary mobile: {accounts.find(a => a.id === buyerId)?.mobile_no || 'Not provided'}</p>}
           </div>
           <div>
             <label className={labelClass}>BUYER GSTIN</label>

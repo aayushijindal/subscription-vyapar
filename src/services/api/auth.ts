@@ -7,7 +7,7 @@ export const authApi = {
     return response.data;
   },
 
-  login: async (credentials: Record<string, string>) => {
+  login: async (credentials: { username: string; password: string; company_id?: number; financial_year_id?: number }) => {
     const response = await apiClient.post<BaseResponse<AuthData>>("/users/login/", credentials);
     // Since we also need to store company/financial_year for global headers if present
     if (response.data?.data?.user?.company) {

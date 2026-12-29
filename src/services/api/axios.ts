@@ -29,7 +29,7 @@ const processQueue = (error: any, token: string | null = null) => {
 apiClient.interceptors.response.use((response) => response, async (error) => {
   const originalRequest = error.config;
   
-  if (error.response?.status !== 401 || originalRequest?._retry || originalRequest?.url?.includes('refresh')) {
+  if (error.response?.status !== 401 || originalRequest?._retry || originalRequest?.url?.includes('refresh') || originalRequest?.url?.includes('/login/') || /\/whatsapp\/messages\/\d+\/retry\/$/.test(originalRequest?.url || '')) {
     return Promise.reject(error);
   }
   
