@@ -15,6 +15,7 @@ interface GenericMasterPageProps {
     list: () => Promise<any>;
     create: (data: any) => Promise<any>;
     update: (id: string | number, data: any) => Promise<any>;
+    partialUpdate?: (id: string | number, data: any) => Promise<any>;
     delete: (id: string | number) => Promise<any>;
   };
   columns: any[];
@@ -39,6 +40,17 @@ export const GenericMasterPage: React.FC<GenericMasterPageProps> = ({
   const queryClient = useQueryClient();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<any | null>(null);
+  const [serverErrors, setServerErrors] = useState<Record<string, string>>({});
+
+  const readFieldErrors = (error: any) => {
+    const data = error?.response?.data;
+    if (!data || typeof data !== 'object') return {};
+    return Object.fromEntries(Object.entries(data).flatMap(([key, value]) => {
+      if (key === 'detail' || key === 'message' || key === 'error') return [];
+      const message = Array.isArray(value) ? value.join(' ') : typeof value === 'string' ? value : '';
+      return message ? [[key, message]] : [];
+    }));
+  };
 
   // Queries
   const { data, isLoading } = useQuery({
@@ -54,17 +66,21 @@ export const GenericMasterPage: React.FC<GenericMasterPageProps> = ({
   const createMutation = useMutation({
     mutationFn: apiService.create,
     onSuccess: () => {
+      setServerErrors({});
       queryClient.invalidateQueries({ queryKey: [queryKey] });
       handleCloseModal();
     },
+    onError: (error) => setServerErrors(readFieldErrors(error)),
   });
 
   const updateMutation = useMutation({
     mutationFn: (variables: { id: string | number; data: any }) => apiService.update(variables.id, variables.data),
     onSuccess: () => {
+      setServerErrors({});
       queryClient.invalidateQueries({ queryKey: [queryKey] });
       handleCloseModal();
     },
+    onError: (error) => setServerErrors(readFieldErrors(error)),
   });
 
   const deleteMutation = useMutation({
@@ -75,12 +91,14 @@ export const GenericMasterPage: React.FC<GenericMasterPageProps> = ({
   });
 
   const handleOpenModal = (item: any | null = null) => {
+    setServerErrors({});
     const defaultVals = item ? (transformDefaultValues ? transformDefaultValues(item) : item) : null;
     setEditingItem(defaultVals);
     setIsModalOpen(true);
   };
 
   const handleCloseModal = () => {
+    setServerErrors({});
     setEditingItem(null);
     setIsModalOpen(false);
   };
@@ -159,6 +177,7 @@ export const GenericMasterPage: React.FC<GenericMasterPageProps> = ({
           onSubmit={handleSubmit}
           onCancel={handleCloseModal}
           isLoading={createMutation.isPending || updateMutation.isPending}
+          serverErrors={serverErrors}
           submitLabel={editingItem ? 'Update' : 'Create'}
         />
       </Modal>

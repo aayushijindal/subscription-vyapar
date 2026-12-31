@@ -102,13 +102,23 @@ export const AccountsPage = () => {
     } else {
       data.opening_balance = 0;
     }
+    const isOptedIn = Boolean(data.whatsapp_opted_in);
+    if (isOptedIn && data.whatsapp_consent_source === 'Other') {
+      data.whatsapp_consent_source = (data.whatsapp_consent_source_other || '').trim();
+    }
+    if (!isOptedIn) delete data.whatsapp_consent_source;
+    delete data.whatsapp_consent_source_other;
     return data;
   };
 
   const transformDefaultValues = (item: any) => {
+    const standardSources = ['Signed registration form', 'Written customer confirmation', 'Verbal customer permission'];
+    const existingSource = item.whatsapp_consent_source || '';
     return {
       ...item,
       account_group: typeof item.account_group === 'object' && item.account_group !== null ? item.account_group.id : item.account_group,
+      whatsapp_consent_source: existingSource && !standardSources.includes(existingSource) ? 'Other' : existingSource,
+      whatsapp_consent_source_other: existingSource && !standardSources.includes(existingSource) ? existingSource : '',
     };
   };
 
@@ -117,7 +127,7 @@ export const AccountsPage = () => {
       title="Accounts (Ledger)"
       description="Manage your ledger accounts and opening balances."
       queryKey="accounts"
-      apiService={masterApi.accounts}
+      apiService={{ ...masterApi.accounts, update: masterApi.accounts.partialUpdate }}
       searchKey="name"
       transformPayload={transformPayload}
       transformDefaultValues={transformDefaultValues}
@@ -130,6 +140,14 @@ export const AccountsPage = () => {
       ]}
       formFields={(watch) => {
         const selectedState = watch ? watch('state') : '';
+        const optedIn = Boolean(watch?.('whatsapp_opted_in'));
+        const selectedSource = watch?.('whatsapp_consent_source');
+        const mobile = String(watch?.('mobile_no') || '').replace(/[\s()-]/g, '');
+        const validMobile = /^(?:\+91|91|0)?[6-9]\d{9}$/.test(mobile);
+        const currentSource = String(watch?.('whatsapp_consent_source_other') || watch?.('whatsapp_consent_source') || '');
+        const consentStatus = optedIn && validMobile
+          ? `WhatsApp invoice notifications are enabled for this mobile number.${currentSource ? ` Consent source: ${currentSource}.` : ''}`
+          : 'WhatsApp invoice notifications are not enabled for this mobile number.';
         const cityOptions = selectedState && stateCitiesMap[selectedState] 
           ? stateCitiesMap[selectedState].map(city => ({ label: city, value: city })) 
           : [];
@@ -165,7 +183,22 @@ export const AccountsPage = () => {
             }
           }
         },
-        { name: 'mobile_no', label: 'Mobile No.', type: 'text' },
+        { name: 'mobile_no', label: 'Mobile No.', type: 'text', onChange: (_event, setValue) => {
+          // Any mobile edit requires fresh permission; never carry the old number's opt-in forward.
+          setValue('whatsapp_opted_in', false);
+          setValue('whatsapp_consent_source', '');
+          setValue('whatsapp_consent_source_other', '');
+        } },
+        { name: 'whatsapp_consent_section', label: 'WhatsApp Invoice Notifications', type: 'section' },
+        { name: 'whatsapp_consent_status', label: consentStatus, type: 'note' },
+        { name: 'whatsapp_opted_in', label: 'I confirm that the customer has agreed to receive invoices and business notifications through WhatsApp on the mobile number provided.', type: 'checkbox', validate: (value, values) => !value || Boolean(String(values.mobile_no || '').replace(/[\s()-]/g, '').match(/^(?:\+91|91|0)?[6-9]\d{9}$/)) || 'Enter a valid Indian mobile number before recording WhatsApp permission.' },
+        { name: 'whatsapp_consent_source', label: 'WhatsApp Consent Source', type: 'select', options: [
+          { label: 'Signed registration form', value: 'Signed registration form' },
+          { label: 'Written customer confirmation', value: 'Written customer confirmation' },
+          { label: 'Verbal customer permission', value: 'Verbal customer permission' },
+          { label: 'Other', value: 'Other' },
+        ], validate: (value, values) => !values.whatsapp_opted_in || Boolean(value) || 'Select how the customer provided permission.' },
+        ...(selectedSource === 'Other' ? [{ name: 'whatsapp_consent_source_other', label: 'Describe the consent source', type: 'text' as const, validate: (value: any, values: any) => !values.whatsapp_opted_in || values.whatsapp_consent_source !== 'Other' || Boolean(String(value || '').trim()) || 'Describe the consent source.' }] : []),
         { name: 'other_mobile_no', label: 'Other Mobile No.', type: 'text' },
         { name: 'email', label: 'Email', type: 'text' },
         { name: 'opening_balance', label: 'Opening Balance', type: 'number' },
